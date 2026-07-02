@@ -1,0 +1,15 @@
+export const contact = {
+  name: "Edmund Landgraf",
+  firstName: "Edmund",
+  lastName: "Landgraf",
+  title: "Principal",
+  organization: "Unwhelm",
+  tagline: "Less overwhelm. More of what matters.",
+  email: "edmund.landgraf@unwhelm.com",
+  phoneDisplay: "866-209-7487",
+  phoneHref: "+18662097487",
+  phoneLabel: "VM / Fax",
+  website: "https://unwhelm.net",
+  websiteDisplay: "unwhelm.net",
+  location: "Reno / Tahoe",
+} as const
