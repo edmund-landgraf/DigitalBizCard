@@ -18,7 +18,8 @@ function StringMark() {
   return (
     <svg
       className="string-mark"
-      viewBox="0 0 260 150"
+      viewBox="0 0 252 150"
+      preserveAspectRatio="xMaxYMid meet"
       role="img"
       aria-label="Unwhelm unraveling string mark"
     >
@@ -40,6 +41,22 @@ function StringMark() {
 
 function App() {
   const [shared, setShared] = useState(false)
+
+  const vcardFields = {
+    name: contact.name,
+    firstName: contact.firstName,
+    lastName: contact.lastName,
+    title: contact.title,
+    organization: contact.organization,
+    tagline: contact.tagline,
+    serviceHeadline: contact.serviceHeadline,
+    serviceDescription: contact.serviceDescription,
+    socialProof: contact.socialProof,
+    email: contact.email,
+    phone: contact.phoneHref,
+    website: contact.website,
+    location: contact.location,
+  }
 
   async function shareCard() {
     const shareData = {
@@ -113,18 +130,26 @@ function App() {
           </div>
 
           <div className="identity">
-            <h1 id="card-name">Edmund Landgraf</h1>
-            <p className="role">{contact.title} · Unwhelm</p>
-            <p className="tagline">{contact.tagline}</p>
+            <div className="headshot-frame">
+              <img src="/edmund-landgraf-headshot.png" alt="Edmund Landgraf" />
+            </div>
+            <div className="identity-copy">
+              <h1 id="card-name">Edmund Landgraf</h1>
+              <p className="role">{contact.title} · Unwhelm</p>
+              <p className="service-headline">{contact.serviceHeadline}</p>
+            </div>
           </div>
         </section>
 
-        <Button asChild size="lg" className="save-button">
-          <a href="/api/contact.vcf" download="edmund-landgraf.vcf">
+        <form className="vcard-form" action="/api/contact.vcf" method="get">
+          {Object.entries(vcardFields).map(([name, value]) => (
+            <input type="hidden" name={name} value={value} key={name} />
+          ))}
+          <Button type="submit" size="lg" className="save-button">
             <ArrowDownToLine className="size-5" />
             Save Contact
-          </a>
-        </Button>
+          </Button>
+        </form>
 
         <section className="details" aria-label="Contact details">
           {details.map(({ label, supporting, href, icon: Icon }) => (
@@ -154,7 +179,7 @@ function App() {
           </div>
         </section>
 
-        <footer>UNWHELM.NET</footer>
+        <footer>{contact.socialProof}</footer>
       </article>
     </main>
   )

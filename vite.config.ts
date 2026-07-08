@@ -15,9 +15,10 @@ export default defineConfig({
     outDir: "dist/client",
   },
   server: {
-    port: 5173,
+    port: 5191,
+    strictPort: true,
     proxy: {
-      "/api": "http://localhost:3000",
+      "/api": "http://localhost:5199",
     },
   },
 })

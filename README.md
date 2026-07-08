@@ -9,8 +9,8 @@ npm install
 npm run dev
 ```
 
-- Frontend: `http://localhost:5173`
-- Express API: `http://localhost:3000`
+- Frontend: `http://localhost:5191`
+- Express API: `http://localhost:5199`
 
 ## Production
 
@@ -19,12 +19,12 @@ npm run build
 npm start
 ```
 
-The production server serves the frontend and the API from port `3000` by default.
+The production server serves the frontend and the API from port `5199` by default.
 
 Copy `.env.example` to `.env` or configure the environment through the host:
 
 ```text
-PORT=3000
+PORT=5199
 CARD_URL=https://card.unwhelm.net
 ```
 
